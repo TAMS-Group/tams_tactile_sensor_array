@@ -1,5 +1,12 @@
 <launch>
+    <arg name="visualization" default="true"/>
     <node pkg="tams_tactile_sensor_array" type="tactile_sensor_array.py" name="TactileSensor" output="screen">
         <rosparam command="load" file="$(find tams_tactile_sensor_array)/config/params_diana.yaml"/>
     </node>
+    <group if="$(arg visualization)">
+        <node name="tactile_visualizer_1" type="tactile_visualizer.py" pkg="tams_tactile_sensor_array" output="screen" respawn="false" args="1">
+        </node> 
+        <node name="tactile_visualizer_2" type="tactile_visualizer.py" pkg="tams_tactile_sensor_array" output="screen" respawn="false" args="2">
+        </node> 
+    </group>
 </launch>

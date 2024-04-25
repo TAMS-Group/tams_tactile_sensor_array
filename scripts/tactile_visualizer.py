@@ -1,4 +1,5 @@
 #! /usr/bin/env python
+import sys
 import numpy as np
 
 import rospy
@@ -50,6 +51,6 @@ class SensorDataVisualizer:
 
 if __name__ == '__main__':
     rospy.init_node('TactileSensorVisualizer')
-    s1 = SensorDataVisualizer(1)
+    s1 = SensorDataVisualizer(sys.argv[1])
 
     rospy.spin()

@@ -44,7 +44,7 @@ class SensorReader:
 
     def receive_sensor(self, sensor_number):
         if sensor_number not in self.sensors.keys():
-            print("Skipping sensor_number \"" + sensor_number + "\"")
+            print("Skipping sensor_number \"" + str(sensor_number) + "\"")
             self.wait_until_end()
             return None
         sensor = self.sensors[sensor_number]  # type: Sensor
