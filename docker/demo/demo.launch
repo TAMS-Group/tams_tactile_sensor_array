@@ -1,0 +1,11 @@
+<launch>
+    <!-- Driver with the upstream 3-sensor config, switched to the emulated serial port. -->
+    <arg name="port"/>
+    <node pkg="tams_tactile_sensor_array" type="tactile_sensor_array.py" name="TactileSensor" output="screen">
+        <rosparam command="load" file="$(find tams_tactile_sensor_array)/config/params.yaml"/>
+        <param name="tactile/use_bluetooth" value="false"/>
+        <param name="tactile/serial_port" value="$(arg port)"/>
+    </node>
+    <node pkg="tams_tactile_sensor_array" type="visualize_markers.py" name="tactile_markers" output="screen"/>
+    <node pkg="tams_tactile_sensor_array" type="tactile_visualizer.py" name="tactile_visualizer_1" args="1" output="screen"/>
+</launch>
